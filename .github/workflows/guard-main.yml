@@ -1,0 +1,29 @@
+name: guard-main
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pull-requests: read
+  issues: write
+jobs:
+  record-direct-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const prs = await github.paginate(github.rest.repos.listPullRequestsAssociatedWithCommit, {
+              owner, repo, commit_sha: context.sha,
+            });
+            const mergedThroughPR = prs.some(pr =>
+              pr.merged_at && pr.base.ref === 'main' && pr.merge_commit_sha === context.sha
+            );
+            if (!mergedThroughPR) {
+              await github.rest.issues.create({
+                owner, repo,
+                title: `检测到 main 直接推送：${context.sha.slice(0, 7)}`,
+                body: `推送者：@${context.actor}\n\n提交：${context.payload.repository.html_url}/commit/${context.sha}\n\n未找到以本次分支头为合并提交的 main PR，请仓库负责人核查。此工作流只记录，不阻止推送。`,
+              });
+            }

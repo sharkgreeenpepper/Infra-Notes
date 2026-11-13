@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="参与共建 · Infra Notes">
+  <div class="wrap guide"><a class="back-link" href="/">← 返回首页</a><p class="eyebrow">CONTRIBUTE A NOTE</p><h1>你的理解，<br/>可以成为别人的起点。</h1><div class="prose"><p>Infra Notes 是一个用 Markdown 共建的基础设施科普网站。我们欢迎讲清楚一个概念的短文，也欢迎有测量、有边界的工程实践。</p><h2>一篇文章，一个 Pull Request</h2><ol><li>在项目仓库创建分支，或 Fork 后创建分支。</li><li>复制 <code>templates/article.md</code> 到 <code>src/content/articles/your-topic.md</code>。</li><li>填写标题、摘要、日期、分类与标签，完成正文；准备发布时设置 <code>draft: false</code>。</li><li>运行 <code>npm run dev</code> 预览，运行 <code>npm run build</code> 检查构建。</li><li>提交 Pull Request。合并后，文章会在下次构建时自动加入网站。</li></ol><h2>值得分享的笔记</h2><ul><li><strong>先讲问题：</strong>它为什么存在，解决什么实际困难？</li><li><strong>再讲直觉：</strong>用例子建立理解，再引入必要的术语。</li><li><strong>给出边界：</strong>区分原理、论文数据与自己的测量；性能数字写清条件。</li><li><strong>附上来源：</strong>优先引用论文、官方文档与可复现代码。</li></ul><h2>图片与代码</h2><p>图片放在 <code>public/images/</code>，在 Markdown 中使用 <code>![说明](/images/your-image.png)</code>。代码块标注语言即可获得语法高亮。二、三级标题会自动出现在文章目录中。</p><p><a href="https://github.com/sharkgreeenpepper/infra-notes">前往 GitHub 仓库 →</a>（当前为私有仓库，需要访问权限。）</p></div></div>
+</Base>

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  return (await getCollection('articles', ({ data }) => !data.draft)).map(post => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = headings.filter(h => h.depth === 2 || h.depth === 3);
+---
+<Base title={`${post.data.title} · Infra Notes`} description={post.data.description}>
+  <div class="article-shell wrap">
+    <a class="back-link" href="/#articles">← 全部笔记</a>
+    <header class="article-header"><span class="category">{post.data.category}</span><h1>{post.data.title}</h1><p>{post.data.description}</p><div class="article-meta">{post.data.author}<span>·</span><time datetime={post.data.date.toISOString()}>{post.data.date.toISOString().slice(0,10)}</time><span>·</span>{post.data.tags.join(' / ')}</div></header>
+    <div class="reading-layout"><article class="prose"><Content /><div class="article-end">— 感谢阅读。保持好奇，从原理出发。<br/><a href="/contribute/">发现问题或想补充？参与共建 →</a></div></article>{toc.length > 0 && <aside class="toc"><p class="eyebrow">本文目录</p><nav aria-label="文章目录">{toc.map(h => <a class:list={{nested: h.depth === 3}} href={`#${h.slug}`}>{h.text}</a>)}</nav></aside>}</div>
+  </div>
+</Base>
