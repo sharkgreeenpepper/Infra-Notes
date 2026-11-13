@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+interface Props { title?: string; description?: string }
+const { title = 'Infra Notes · 拆解基础设施', description = '用通俗的语言拆解 AI 与计算基础设施，从 GPU、推理系统到网络与存储。' } = Astro.props;
+const categories = [...new Set((await getCollection('articles', ({ data }) => !data.draft)).map(p => p.data.category))];
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳转到内容</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Infra Notes 首页"><span class="brand-icon">&gt;_</span>Infra Notes</a>
+        <nav class="main-nav" aria-label="主导航">{categories.map(c => <a href={`/?category=${encodeURIComponent(c)}#articles`}>{c}</a>)}<a href="/contribute/">参与共建</a></nav>
+        <a class="search-link" href="/#search">搜索 <kbd>/</kbd></a>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer wrap"><div><a href="/" class="footer-brand">Infra Notes</a><p>理解原理，走近系统。</p></div><nav aria-label="页脚导航"><a href="/#articles">全部文章</a><a href="/contribute/">参与共建</a><span>© {new Date().getFullYear()} Infra Notes</span></nav></footer>
+    <script>
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey || event.target instanceof HTMLElement && (event.target.matches('input, textarea, select') || event.target.isContentEditable)) return;
+        event.preventDefault();
+        const search = document.querySelector<HTMLInputElement>('#search');
+        if (search) { search.scrollIntoView({ block: 'center' }); search.focus({ preventScroll: true }); }
+        else window.location.href = '/#search';
+      });
+    </script>
+  </body>
+</html>
